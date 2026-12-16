@@ -133,6 +133,15 @@ unreliable; Realtime and viewing page source for `G-G204EQWS47` are the dependab
   the tables **and** the photos **and** the "photographed [month year]" note, then bump
   `<lastmod>`.
 
+- **Program pages:** each program (and homestays) has its own page, e.g.
+  `nicaraguan-cooking-class-ometepe.html`, so Google can rank a page that is about exactly
+  what someone searched ("Ometepe cooking class", "Ometepe homestay", ...). These pages are
+  **generated** from the program cards in `index.html` by `tools/build_program_pages.py`.
+  When you change a program's price, text or photos, edit `index.html`, then run
+  `python3 tools/build_program_pages.py` (needs `pip install beautifulsoup4`) and commit the
+  regenerated pages. The search title and description of each page live at the top of the
+  script. Also update `llms.txt` and bump `<lastmod>` in `sitemap.xml`.
+
 ## AI search (ChatGPT, Claude, Perplexity, Google AI Overviews)
 
 - `llms.txt` at the site root is a plain-text summary (programs, prices, booking email, travel
