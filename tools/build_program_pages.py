@@ -22,6 +22,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://visitlosramos.com/"
 EMAIL = "losramoscommunity@gmail.com"
+PHONE = "+505 5786 3680"
 
 # Search-facing copy per page: the <title>, meta description, the H1 (EN / ES)
 # and the file name. Everything else comes from the program card in index.html.
@@ -111,8 +112,8 @@ HOMESTAY = {
 GOOD_TO_KNOW = [
     ("Los Ramos is on Ometepe Island in Lake Nicaragua, 16 km south of Moyogalpa port. We can help arrange transport from the ferry.",
      "Los Ramos está en la Isla de Ometepe, en el Lago de Nicaragua, a 16 km al sur del puerto de Moyogalpa. Podemos ayudarte a organizar el transporte desde el ferry."),
-    ("Book by email. No deposit is needed; pay in cash (US dollars or córdobas) when you arrive.",
-     "Reserva por correo. No se necesita depósito; pagas en efectivo (dólares o córdobas) al llegar."),
+    ("Book by email or on WhatsApp (+505 5786 3680). No deposit is needed; pay in cash (US dollars or córdobas) when you arrive.",
+     "Reserva por correo o por WhatsApp (+505 5786 3680). No se necesita depósito; pagas en efectivo (dólares o córdobas) al llegar."),
     ("Every program can be booked on its own as a day visit. An overnight homestay is optional.",
      "Cada programa se puede reservar por separado como visita de un día. El hospedaje es opcional."),
     ("Every dollar goes directly to the families of Los Ramos.",
@@ -300,7 +301,7 @@ def breadcrumb(name, url):
     }
 
 
-def page_body(h1, label, meta_items, lead, body_paras, imgs, mailto, gmail, book_label, current_file, programs, main_img_style=""):
+def page_body(h1, label, meta_items, lead, body_paras, imgs, mailto, gmail, whatsapp, book_label, current_file, programs, main_img_style=""):
     meta = "\n".join(f'            <span{data_es(es)}>{en}</span>' for en, es in meta_items)
     paras = "\n".join(f'          <p{data_es(es)}>{en}</p>' for en, es in body_paras)
     gallery = "\n".join("            " + img_tag(i) for i in imgs[1:])
@@ -328,6 +329,7 @@ def page_body(h1, label, meta_items, lead, body_paras, imgs, mailto, gmail, book
           <p class="pp-lead"{data_es(lead[1])}>{lead[0]}</p>
           <a href="{esc(mailto)}" class="btn-book"{data_es("Reservar por Correo")}>{esc(book_label)}</a>
           <a href="{esc(gmail)}" class="gmail-link" target="_blank" rel="noopener" data-es="o abrir en Gmail">or open in Gmail</a>
+          <a href="{esc(whatsapp)}" class="whatsapp-link" target="_blank" rel="noopener" data-es="o reservar por WhatsApp">or book on WhatsApp (+505 5786 3680)</a>
         </div>
       </div>
 
@@ -368,7 +370,6 @@ def main():
                 continue
             seen.add(i["src"])
             imgs.append({k: i.get(k, "") for k in ("src", "alt", "width", "height", "style")})
-        actions = card.select(".program-card-actions a")
         programs.append({
             **cfg,
             "name": h3.get_text().strip(),
@@ -379,8 +380,9 @@ def main():
             "lead": text_and_es(paras[0]),
             "body": [text_and_es(p) for p in paras[1:]],
             "imgs": imgs,
-            "mailto": actions[0]["href"],
-            "gmail": actions[1]["href"],
+            "mailto": card.select_one('.program-card-actions a[href^="mailto:"]')["href"],
+            "gmail": card.select_one(".program-card-actions .gmail-link")["href"],
+            "whatsapp": card.select_one(".program-card-actions .whatsapp-link")["href"],
         })
 
     for p in programs:
@@ -422,7 +424,7 @@ def main():
         style = f' style="{main_img["style"]}"' if main_img.get("style") else ""
         doc = head(p, url, main_img, jsonld) + page_body(
             p["h1"], (p["name"], p["name_es"]), meta, p["lead"], p["body"], p["imgs"],
-            p["mailto"], p["gmail"], f"Book {p['name']}", p["file"], programs, style,
+            p["mailto"], p["gmail"], p["whatsapp"], f"Book {p['name']}", p["file"], programs, style,
         )
         (ROOT / p["file"]).write_text(doc, encoding="utf-8")
         print("wrote", p["file"])
@@ -433,6 +435,7 @@ def main():
     intro = text_and_es(sec.select_one(".homestays-text p"))
     url = SITE + HOMESTAY["file"]
     mailto, gmail = booking_links("", homestay=True)
+    whatsapp = sec.select_one(".whatsapp-link")["href"]
     meta = [("$10 per room, per night", "$10 por habitación, por noche"),
             ("$15 per day for three meals", "$15 por día por tres comidas")]
     body = [intro,
@@ -451,6 +454,7 @@ def main():
                 "image": [SITE + i["src"] for i in imgs],
                 "priceRange": "$",
                 "email": EMAIL,
+                "telephone": PHONE,
                 "paymentAccepted": "Cash",
                 "currenciesAccepted": "USD, NIO",
                 "address": {"@type": "PostalAddress", "addressLocality": "Los Ramos, Ometepe Island", "addressRegion": "Rivas", "addressCountry": "NI"},
@@ -463,7 +467,7 @@ def main():
     }
     doc = head(HOMESTAY, url, imgs[0], jsonld) + page_body(
         HOMESTAY["h1"], ("Homestays", "Hospedaje"), meta, body[0], body[1:], imgs,
-        mailto, gmail, "Reserve Your Homestay", HOMESTAY["file"], programs,
+        mailto, gmail, whatsapp, "Reserve Your Homestay", HOMESTAY["file"], programs,
     )
     (ROOT / HOMESTAY["file"]).write_text(doc, encoding="utf-8")
     print("wrote", HOMESTAY["file"])

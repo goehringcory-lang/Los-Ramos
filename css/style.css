@@ -1288,7 +1288,7 @@ p {
 .pp-meta span { font-family: var(--font-accent); font-size: 0.85rem; font-weight: 600; background: var(--color-earth-light); color: var(--color-primary-dark); padding: 6px 12px; border-radius: 999px; }
 .pp-lead { font-size: 1.15rem; color: var(--color-earth-mid); margin-bottom: 24px; }
 .pp-hero-text .btn-book { max-width: 360px; }
-.pp-hero-text .gmail-link { max-width: 360px; }
+.pp-hero-text .gmail-link, .pp-hero-text .whatsapp-link { max-width: 360px; }
 .pp-content { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: start; margin-bottom: 56px; }
 .pp-text p { color: var(--color-earth-mid); font-size: 1.05rem; margin-bottom: 16px; }
 .pp-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 24px; }
@@ -1306,3 +1306,30 @@ p {
 @media (max-width: 860px) {
   .pp-hero, .pp-content { grid-template-columns: 1fr; gap: 28px; }
 }
+
+/* WhatsApp booking */
+.whatsapp-link {
+  display: block;
+  text-align: center;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #128C7E;
+  text-decoration: underline;
+}
+.whatsapp-link:hover { color: #075E54; }
+.contact-whatsapp { margin: 20px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.contact-or { font-family: var(--font-accent); font-size: 0.9rem; color: var(--color-earth-mid); }
+.contact-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  background: #25D366;
+  color: #fff;
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 16px 36px;
+  border-radius: 100px;
+  transition: all var(--transition);
+}
+.contact-whatsapp-btn:hover { background: #1EBE5A; color: #fff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3); }
