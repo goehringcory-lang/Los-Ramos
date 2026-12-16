@@ -105,7 +105,7 @@
     });
   });
 
-  // --- Lightbox (index.html only) ---
+  // --- Lightbox ---
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = lightbox ? lightbox.querySelector('img') : null;
   const lightboxClose = lightbox ? lightbox.querySelector('.lightbox-close') : null;
@@ -153,8 +153,10 @@
   });
 
   // --- Copy email to clipboard ---
+  // (The EN/ES switch in the nav is a plain link: each language has its own page.)
   var copyBtn = document.querySelector('.contact-copy-btn');
   if (copyBtn) {
+    var copyLabel = copyBtn.textContent;
     copyBtn.addEventListener('click', function () {
       var email = this.getAttribute('data-email');
       if (!navigator.clipboard || !navigator.clipboard.writeText) {
@@ -164,13 +166,9 @@
       }
       navigator.clipboard.writeText(email).then(
         function () {
-          var isEs = document.documentElement.lang === 'es';
-          copyBtn.textContent = isEs ? '¡Copiado!' : 'Copied!';
+          copyBtn.textContent = document.documentElement.lang === 'es' ? '¡Copiado!' : 'Copied!';
           setTimeout(function () {
-            var es = document.documentElement.lang === 'es';
-            copyBtn.textContent = es
-              ? copyBtn.getAttribute('data-es')
-              : (copyBtn.getAttribute('data-en') || 'Copy email address');
+            copyBtn.textContent = copyLabel;
           }, 2000);
         },
         function () {
@@ -179,52 +177,6 @@
         }
       );
     });
-  }
-
-  // --- Language toggle (EN/ES, index.html only) ---
-  var langToggle = document.querySelector('.lang-toggle');
-
-  if (langToggle) {
-    var currentLang = localStorage.getItem('losramos-lang') || 'en';
-
-    var setLanguage = function (lang) {
-      currentLang = lang;
-      localStorage.setItem('losramos-lang', lang);
-      document.documentElement.lang = lang;
-
-      document.querySelectorAll('[data-es]').forEach(function (el) {
-        if (lang === 'es') {
-          if (!el.hasAttribute('data-en')) {
-            el.setAttribute('data-en', el.innerHTML);
-          }
-          el.innerHTML = el.getAttribute('data-es');
-        } else {
-          if (el.hasAttribute('data-en')) {
-            el.innerHTML = el.getAttribute('data-en');
-          }
-        }
-      });
-
-      // Toggle button label
-      var enLabel = langToggle.querySelector('.lang-toggle-en');
-      var esLabel = langToggle.querySelector('.lang-toggle-es');
-      if (lang === 'es') {
-        enLabel.style.display = 'none';
-        esLabel.style.display = '';
-      } else {
-        enLabel.style.display = '';
-        esLabel.style.display = 'none';
-      }
-    };
-
-    langToggle.addEventListener('click', function () {
-      setLanguage(currentLang === 'en' ? 'es' : 'en');
-    });
-
-    // Apply saved language on load
-    if (currentLang === 'es') {
-      setLanguage('es');
-    }
   }
 
   // --- Hero parallax text (subtle) ---
