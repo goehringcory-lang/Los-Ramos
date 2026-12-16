@@ -11,23 +11,40 @@ Hand-coded **static site** — no build step, no framework.
 
 | Path | Purpose |
 |------|---------|
-| `index.html` | Homepage (all content + JSON-LD schema) |
-| `ferry.html` | San Jorge ⇄ Ometepe ferry timetable (crawlable HTML tables + photos) |
+| `index.html` | Homepage (all content + JSON-LD schema). **Hand-written source.** |
+| `ferry.html` | San Jorge ⇄ Ometepe ferry timetable (crawlable HTML tables + photos). **Hand-written source.** |
+| `*-ometepe*.html`, `los-ramos-community-theater.html` | One English page per program and for homestays. *Generated.* |
+| `es/` | The Spanish version of every page. *Generated.* |
+| `tools/build_site.py` | Builds the generated pages, `images/hero/` and `sitemap.xml` from the two source pages |
 | `404.html` | Custom not-found page (`noindex`) |
 | `css/style.css` | Single stylesheet |
-| `js/main.js` | Vanilla JS: language toggle, lightbox, smooth scroll, mobile menu |
-| `images/` | Photography and graphics |
-| `sitemap.xml`, `robots.txt` | SEO crawl files |
+| `js/main.js` | Vanilla JS: lightbox, smooth scroll, mobile menu |
+| `images/` | Photography and graphics (`images/hero/` holds generated small WebP versions of each page's main photo) |
+| `sitemap.xml` | Sitemap with language alternates and images. *Generated.* |
+| `robots.txt` | Crawl rules |
 | `llms.txt` | Plain-text site summary for AI search engines and assistants |
 | `.nojekyll` | Skips Jekyll processing on GitHub Pages (faster deploys) |
 
 ## Local development
 
-No tooling required — open `index.html` in a browser, or serve the folder:
+Serve the folder (the EN/ES switch links to `es/`, which needs a web server to resolve):
 
 ```bash
 python3 -m http.server 8000   # then visit http://localhost:8000
 ```
+
+### After you edit `index.html` or `ferry.html`
+
+Every other page is generated from those two files, so rebuild and commit the result:
+
+```bash
+pip install beautifulsoup4 pillow   # once
+python3 tools/build_site.py
+```
+
+The script rewrites the program pages, the whole `es/` folder and `sitemap.xml`, and prints a
+warning if something needs attention (a photo with no Spanish alt text, a price in the
+structured data that no longer matches its card, FAQ text out of sync with its schema).
 
 ## Deployment
 
@@ -109,7 +126,7 @@ redirecting to HTTPS, which is what triggers the browser warning.
 
 ## Analytics
 
-**Google Analytics 4** is installed via `gtag.js` on all three pages with Measurement ID
+**Google Analytics 4** is installed via `gtag.js` on every page with Measurement ID
 `G-G204EQWS47` (a public ID — safe to keep in source).
 
 To verify tracking: open `https://visitlosramos.com`, then watch **GA4 → Reports → Realtime**
@@ -118,29 +135,36 @@ unreliable; Realtime and viewing page source for `G-G204EQWS47` are the dependab
 
 ## SEO notes
 
-- Rich JSON-LD on the homepage: `TouristAttraction` / `LocalBusiness` (with `contactPoint`,
-  `knowsLanguage`, `containedInPlace` → Wikipedia, `sameAs` → the community's TripAdvisor
-  listing), `LodgingBusiness`, `FAQPage` (11 questions), `WebSite`. The ferry page carries
-  `BreadcrumbList`, `WebPage`, and `BoatTrip` structured data.
-- Bilingual (English/Spanish) via `data-es` attributes toggled client-side; `hreflang` alternates
-  declared for `en`, `es`, and `x-default`.
-- Image sitemap with descriptive titles in `sitemap.xml`.
-- When page content changes meaningfully, bump the relevant `<lastmod>` date in `sitemap.xml`.
+- **Two languages, two sets of pages.** English lives at the site root and Spanish under `/es/`
+  (for example `/ometepe-homestay.html` and `/es/hospedaje-ometepe.html`). Each page declares its
+  counterpart with `hreflang` (`en`, `es`, `x-default`), the nav's EN/ES button is a plain link
+  between the two, and `sitemap.xml` lists both. Google only indexes text that is in the page,
+  so Spanish must be real HTML — it cannot be swapped in by JavaScript.
+- **Where the Spanish text is written.** In `index.html` and `ferry.html`, next to the English:
+  `data-es="..."` on an element holds its Spanish text, `data-es-alt="..."` on an `<img>` holds
+  its Spanish alt text. `tools/build_site.py` turns those into the `es/` pages. The Spanish page
+  titles, descriptions and file names are at the top of the script.
+- **Program pages:** each program (and homestays) has its own page in each language, so Google
+  can rank a page that is about exactly what someone searched ("Ometepe cooking class",
+  "hospedaje en Ometepe", ...). They are generated from the program cards in `index.html`. To
+  change a price, text or photo, edit the card in `index.html` and rerun the script. Also update
+  `llms.txt`, and the matching price in the JSON-LD at the top of `index.html` (the script
+  warns if you forget).
+- **Structured data (JSON-LD):** the homepage carries `TouristAttraction` / `LocalBusiness`
+  (with `contactPoint`, `containedInPlace` → Wikipedia, `sameAs` → the community's TripAdvisor
+  listing, and an offer catalog that links to each program page), `LodgingBusiness`, `FAQPage`
+  and `WebSite`. Program pages carry `TouristTrip` + `BreadcrumbList`; the ferry page carries
+  `BreadcrumbList`, `WebPage` and `BoatTrip`. The Spanish pages get Spanish versions of all of it.
 - **FAQ rule:** the visible FAQ items in `index.html` and the `FAQPage` JSON-LD must stay in
   sync — Google requires the schema to match on-page content. Edit both together.
 - **Ferry schedule rule:** the timetable lives in crawlable HTML tables in `ferry.html` (search
   engines and AI assistants cannot read the photos). When the port posts a new schedule, update
-  the tables **and** the photos **and** the "photographed [month year]" note, then bump
-  `<lastmod>`.
-
-- **Program pages:** each program (and homestays) has its own page, e.g.
-  `nicaraguan-cooking-class-ometepe.html`, so Google can rank a page that is about exactly
-  what someone searched ("Ometepe cooking class", "Ometepe homestay", ...). These pages are
-  **generated** from the program cards in `index.html` by `tools/build_program_pages.py`.
-  When you change a program's price, text or photos, edit `index.html`, then run
-  `python3 tools/build_program_pages.py` (needs `pip install beautifulsoup4`) and commit the
-  regenerated pages. The search title and description of each page live at the top of the
-  script. Also update `llms.txt` and bump `<lastmod>` in `sitemap.xml`.
+  the tables **and** the photos **and** the "photographed [month year]" note, then rerun the
+  script.
+- **Sitemap dates:** `<lastmod>` is filled in by the script from each page's last change, so
+  there is nothing to bump by hand.
+- **Page speed:** each program page's main photo is served as a small WebP (`images/hero/`,
+  three widths) with the original JPEG as fallback; other photos are lazy-loaded.
 
 ## AI search (ChatGPT, Claude, Perplexity, Google AI Overviews)
 
@@ -159,7 +183,9 @@ Most ranking gains for a small local site come from listings and links, not code
 order of impact:
 
 1. **Google Search Console** — verify the property (see above), submit `sitemap.xml`, and
-   request indexing of `/` and `/ferry.html` after significant updates.
+   use **URL Inspection → Request indexing** on `/`, `/ferry.html`, `/es/` and
+   `/es/horario-ferry-ometepe.html` after significant updates. The **Pages** report shows
+   which URLs Google has indexed and why any are excluded.
 2. **Google Business Profile** ([business.google.com](https://business.google.com)) — create a
    free profile for "Los Ramos Community Tourism" (category: Tour operator / Homestay), pinned
    to the village on the map, with photos, prices, the booking email, and a link to
