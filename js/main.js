@@ -154,6 +154,15 @@
 
   // --- Copy email to clipboard ---
   // (The EN/ES switch in the nav is a plain link: each language has its own page.)
+  // When the site is opened as local files (file://), a link to a folder such as
+  // "es/" or "../" does not open that folder's index.html, so point it there.
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a.lang-toggle').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (href && href.slice(-1) === '/') a.setAttribute('href', href + 'index.html');
+    });
+  }
+
   var copyBtn = document.querySelector('.contact-copy-btn');
   if (copyBtn) {
     var copyLabel = copyBtn.textContent;
