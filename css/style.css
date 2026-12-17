@@ -1310,17 +1310,30 @@ p {
   .pp-hero, .pp-content { grid-template-columns: 1fr; gap: 28px; }
 }
 
-/* WhatsApp booking */
+/* WhatsApp booking: as prominent as the email Book button, in WhatsApp green */
 .whatsapp-link {
   display: block;
   text-align: center;
-  margin-top: 6px;
-  font-size: 0.8rem;
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  background: #25D366;
+  color: #fff;
+  font-family: var(--font-accent);
   font-weight: 600;
-  color: #128C7E;
-  text-decoration: underline;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all var(--transition);
 }
-.whatsapp-link:hover { color: #075E54; }
+.whatsapp-link:hover {
+  background: #1EBE5A;
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+}
 .contact-whatsapp { margin: 20px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .contact-or { font-family: var(--font-accent); font-size: 0.9rem; color: var(--color-earth-mid); }
 .contact-whatsapp-btn {
