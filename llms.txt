@@ -1,6 +1,6 @@
 # Los Ramos
 
-> Los Ramos is a small indigenous community on Ometepe Island — a UNESCO Biosphere Reserve in Lake Nicaragua — offering family homestays and community-led cultural programs: Nicaraguan cooking classes, horseback tours, Spanish lessons, beekeeping, bird banding, kayaking, farm visits, and community theater. Every dollar visitors spend goes directly to local families. Bookings are made by email or WhatsApp; no deposit is required and payment is in cash on arrival.
+> Los Ramos is a small indigenous community on Ometepe Island — a UNESCO Biosphere Reserve in Lake Nicaragua — offering family homestays and community-led cultural programs: Nicaraguan cooking classes, horseback tours, Spanish lessons, beekeeping, bird banding, kayaking, fishing, farm visits, and community theater. Every dollar visitors spend goes directly to local families. Bookings are made by email or WhatsApp; no deposit is required and payment is in cash on arrival.
 
 Key facts:
 
@@ -19,7 +19,9 @@ Programs and prices (per person):
 - Beekeeping Class — $25, full day with local beekeepers including honey tasting, meal included.
 - Mirador Horseback Tour — $20, 3-hour ride to two lookouts over Lake Nicaragua.
 - By Land and By Sea — $30, half-day panga boat ride and kayaking on the Istian River.
-- Nourishing Nicaragua — $25, half-day farm-to-table tour of two family farms, meal included.
+- Fishing Tour, two options, small groups, all levels welcome, both include food (fish):
+  - Artisanal Fishing — $25, traditional cast-net fishing with local fishermen.
+  - Sport Fishing — $40, rods and lures from a motor boat, guide and gear included.
 - Milking Tour — $10, half-day traditional hand-milking visit to a family farm.
 
 Getting there:
@@ -38,7 +40,7 @@ Getting there:
 - [Nicaraguan Cooking Class on Ometepe Island](https://visitlosramos.com/nicaraguan-cooking-class-ometepe.html): Learn to make traditional Nicaraguan nacatamales with local women in Los Ramos, Ometepe Island. 3-hour hands-on cooking class, meal included, $20 per person.
 - [Horseback Riding Tour on Ometepe Island](https://visitlosramos.com/ometepe-horseback-tour.html): Ride horseback to two miradors over Lake Nicaragua with a local guide from Los Ramos, Ometepe Island. 3 hours, $20 per person, monkeys and parrots along the way.
 - [Istian River Kayak & Boat Tour, Ometepe](https://visitlosramos.com/ometepe-kayak-istian-river-tour.html): Ride a panga across Lake Nicaragua and kayak the Istian River on Ometepe Island with local guides from Los Ramos. Half-day tour, $30 per person.
-- [Nourishing Nicaragua: Farm-to-Table & Fishing Tour](https://visitlosramos.com/ometepe-farm-to-table-tour.html): Visit two family farms on Ometepe Island, harvest fresh food, learn traditional cast-net fishing on Lake Nicaragua and share a home-cooked meal. Half-day, $25 per person.
+- [Fishing Tour on Lake Nicaragua, Ometepe Island](https://visitlosramos.com/ometepe-farm-to-table-tour.html): Fish Lake Nicaragua with locals on Ometepe Island. Artisanal cast-net tour, $25 per person, or sport fishing with rod, lures and motor boat, $40. Includes food (fish).
 - [Spanish Immersion Lessons on Ometepe Island](https://visitlosramos.com/ometepe-spanish-lessons.html): Learn Spanish on Ometepe Island, Nicaragua with a bilingual community member in Los Ramos. Personalized immersion lessons for every level, $10 per hour.
 - [Beekeeping Class on Ometepe Island](https://visitlosramos.com/ometepe-beekeeping-class.html): Suit up with local beekeepers on Ometepe Island, learn bee conservation and taste honey straight from the hive. Full-day beekeeping class, meal included, $25 per person.
 - [Bird Banding & Birdwatching on Ometepe Island](https://visitlosramos.com/ometepe-bird-banding-birdwatching.html): Spend a day with local bird researchers on Ometepe Island: identify species, birdwatch in the forest and take part in hands-on bird banding. Meal included, $20 per person.
@@ -53,7 +55,7 @@ Every page has a Spanish version under /es/.
 - [Inicio](https://visitlosramos.com/es/): la comunidad, todos los programas con precios, hospedaje, preguntas frecuentes y reservas.
 - [Horario del ferry a Ometepe](https://visitlosramos.com/es/horario-ferry-ometepe.html): horario completo San Jorge ⇄ Ometepe (Moyogalpa y San José del Sur), ida y vuelta.
 - [Hospedaje con familias locales](https://visitlosramos.com/es/hospedaje-ometepe.html): $10 por habitación por noche, $15 por día por tres comidas caseras.
-- [Clase de cocina nicaragüense](https://visitlosramos.com/es/clase-de-cocina-nicaraguense-ometepe.html) · [Tour a caballo](https://visitlosramos.com/es/tour-a-caballo-ometepe.html) · [Kayak en el Río Istián](https://visitlosramos.com/es/kayak-rio-istian-ometepe.html) · [De la finca a la mesa](https://visitlosramos.com/es/tour-de-la-finca-a-la-mesa-ometepe.html) · [Clases de español](https://visitlosramos.com/es/clases-de-espanol-ometepe.html) · [Apicultura](https://visitlosramos.com/es/clase-de-apicultura-ometepe.html) · [Anillamiento de aves](https://visitlosramos.com/es/anillamiento-observacion-de-aves-ometepe.html) · [Tour de ordeño](https://visitlosramos.com/es/tour-de-ordeno-ometepe.html) · [Teatro comunitario](https://visitlosramos.com/es/teatro-comunitario-los-ramos.html)
+- [Clase de cocina nicaragüense](https://visitlosramos.com/es/clase-de-cocina-nicaraguense-ometepe.html) · [Tour a caballo](https://visitlosramos.com/es/tour-a-caballo-ometepe.html) · [Kayak en el Río Istián](https://visitlosramos.com/es/kayak-rio-istian-ometepe.html) · [Tour de pesca](https://visitlosramos.com/es/tour-de-la-finca-a-la-mesa-ometepe.html) · [Clases de español](https://visitlosramos.com/es/clases-de-espanol-ometepe.html) · [Apicultura](https://visitlosramos.com/es/clase-de-apicultura-ometepe.html) · [Anillamiento de aves](https://visitlosramos.com/es/anillamiento-observacion-de-aves-ometepe.html) · [Tour de ordeño](https://visitlosramos.com/es/tour-de-ordeno-ometepe.html) · [Teatro comunitario](https://visitlosramos.com/es/teatro-comunitario-los-ramos.html)
 
 ## Contact
 
