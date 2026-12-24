@@ -76,14 +76,16 @@ PROGRAMS = [
         "h1": ("Istian River Kayak & Boat Tour, Ometepe", "Tour en Kayak y Panga por el Río Istián, Ometepe"),
     },
     {
-        "id": "nourishing-nicaragua",
+        "id": "fishing-tour",
+        # The file names predate the switch from the farm-to-table tour. They stay as they
+        # are because GitHub Pages cannot redirect, so renaming would break existing links.
         "file": "ometepe-farm-to-table-tour.html",
         "file_es": "tour-de-la-finca-a-la-mesa-ometepe.html",
-        "title": ("Farm-to-Table & Traditional Fishing Tour, Ometepe Island | Los Ramos",
-                  "Tour de la Finca a la Mesa y Pesca Tradicional en Ometepe | Los Ramos"),
-        "description": ("Visit two family farms on Ometepe Island, harvest fresh food, learn traditional cast-net fishing on Lake Nicaragua and share a home-cooked meal. Half-day, $25 per person.",
-                        "Visita dos fincas familiares en la Isla de Ometepe, cosecha alimentos frescos, aprende a pescar con atarraya en el Lago de Nicaragua y comparte una comida casera. Medio día, $25 por persona."),
-        "h1": ("Nourishing Nicaragua: Farm-to-Table & Fishing Tour", "Nutriendo Nicaragua: Tour de la Finca a la Mesa y Pesca"),
+        "title": ("Fishing Tour on Ometepe Island, Lake Nicaragua | Los Ramos",
+                  "Tour de Pesca en Ometepe, Lago de Nicaragua | Los Ramos"),
+        "description": ("Fish Lake Nicaragua with locals on Ometepe Island. Artisanal cast-net tour, $25 per person, or sport fishing with rod, lures and motor boat, $40. Includes food (fish).",
+                        "Pesca en el Lago de Nicaragua con gente local de Ometepe. Pesca artesanal con atarraya, $25 por persona, o pesca deportiva con caña y lancha a motor, $40. Incluye comida."),
+        "h1": ("Fishing Tour on Lake Nicaragua, Ometepe Island", "Tour de Pesca en el Lago de Nicaragua, Isla de Ometepe"),
     },
     {
         "id": "spanish-lessons",
@@ -208,6 +210,7 @@ BOOKING_PHRASES = [
     (" to ___ (dates)", " al ___ (fechas)"),
     (" people on ", " personas el "),
     ("(date)", "(fecha)"),
+    ("Option: Artisanal ($25) or Sport Fishing ($40)", "Opción: Artesanal ($25) o Pesca Deportiva ($40)"),
     ("Number of hours:", "Número de horas:"),
     ("I'm interested in visiting your community.", "Me interesa visitar su comunidad."),
     ("Here are my details:", "Estos son mis datos:"),
@@ -227,7 +230,7 @@ UI = {
         "book_now": "Book Now", "breadcrumb": "Breadcrumb",
         "toggle": '<a class="lang-toggle" href="{href}" hreflang="es" lang="es" aria-label="Ver esta página en español" title="Español">ES</a>',
         "book_email": "Book {name}", "book_homestay": "Reserve Your Homestay",
-        "gmail": "or open in Gmail", "whatsapp": "or book on WhatsApp (+505 5786 3680)",
+        "gmail": "or open in Gmail", "whatsapp": "Book on WhatsApp (+505 5786 3680)",
         "good_to_know": "Good to Know", "see_ferry": "See the Ometepe ferry schedule",
         "more": "More Experiences in Los Ramos", "homestays_link": "Homestays with local families",
         "per_night": "$10/night", "per_person": "/person", "back": "See all programs",
@@ -243,7 +246,7 @@ UI = {
         "book_now": "Reservar", "breadcrumb": "Ruta de navegación",
         "toggle": '<a class="lang-toggle" href="{href}" hreflang="en" lang="en" aria-label="View this page in English" title="English">EN</a>',
         "book_email": "Reservar {name}", "book_homestay": "Reservar Tu Hospedaje",
-        "gmail": "o abrir en Gmail", "whatsapp": "o reservar por WhatsApp (+505 5786 3680)",
+        "gmail": "o abrir en Gmail", "whatsapp": "Reservar por WhatsApp (+505 5786 3680)",
         "good_to_know": "Bueno Saber", "see_ferry": "Ver el horario del ferry a Ometepe",
         "more": "Más Experiencias en Los Ramos", "homestays_link": "Hospedaje con familias locales",
         "per_night": "$10/noche", "per_person": "/persona", "back": "Ver todos los programas",
@@ -550,7 +553,22 @@ def address():
     return {"@type": "PostalAddress", "addressLocality": "Los Ramos, Ometepe Island", "addressRegion": "Rivas", "addressCountry": "NI"}
 
 
-def page_body(page, lang, label, meta_items, lead, body_paras, imgs, booking, book_label, programs, main_img_style=""):
+def options_html(options, lang):
+    """The priced choices of a program that has more than one (empty for the rest)."""
+    if not options:
+        return ""
+    items = "\n".join(f"""            <li class="program-option">
+              <strong class="program-option-name">{pick(lang, o["name"])}</strong>
+              <span class="program-option-price">{esc(o["price_text"])}</span>
+              <span class="program-option-text">{pick(lang, o["text"])}</span>
+            </li>""" for o in options)
+    return f"""
+          <ul class="program-options">
+{items}
+          </ul>"""
+
+
+def page_body(page, lang, label, meta_items, lead, body_paras, imgs, booking, book_label, programs, main_img_style="", options=()):
     t = UI[lang]
     home = link("index.html", lang)
     mailto, gmail, whatsapp = booking
@@ -580,7 +598,7 @@ def page_body(page, lang, label, meta_items, lead, body_paras, imgs, booking, bo
           <div class="pp-meta">
 {meta}
           </div>
-          <p class="pp-lead">{pick(lang, lead)}</p>
+          <p class="pp-lead">{pick(lang, lead)}</p>{options_html(options, lang)}
           <a href="{esc(mailto)}" class="btn-book">{esc(book_label)}</a>
           <a href="{esc(gmail)}" class="gmail-link" target="_blank" rel="noopener">{t["gmail"]}</a>
           <a href="{esc(whatsapp)}" class="whatsapp-link" target="_blank" rel="noopener">{t["whatsapp"]}</a>
@@ -642,11 +660,37 @@ def read_programs(soup):
             "lead": text_and_es(paras[0]),
             "body": [text_and_es(p) for p in paras[1:]],
             "imgs": imgs,
+            "options": read_options(card),
             "booking": (card.select_one('.program-card-actions a[href^="mailto:"]')["href"],
                         card.select_one(".program-card-actions .gmail-link")["href"],
                         card.select_one(".program-card-actions .whatsapp-link")["href"]),
         })
     return programs
+
+
+def read_options(card):
+    return [{
+        "id": li["id"],
+        "name": text_and_es(li.select_one(".program-option-name")),
+        "price_text": li.select_one(".program-option-price").get_text().strip(),
+        "price_num": re.search(r"\d+", li.select_one(".program-option-price").get_text()).group(),
+        "text": text_and_es(li.select_one(".program-option-text")),
+    } for li in card.select(".program-option")]
+
+
+def catalog_items(programs):
+    """What the homepage's structured data offers, by @id: each program, or each of its
+    options when it has several prices. Names and descriptions are (English, Spanish)."""
+    items = {}
+    for p in programs:
+        if not p["options"]:
+            items[SITE + "#" + p["id"]] = {"file": p["file"], "price_num": p["price_num"], "name": p["h1"], "description": p["description"]}
+        for o in p["options"]:
+            items[SITE + "#" + o["id"]] = {
+                "file": p["file"], "price_num": o["price_num"],
+                "name": tuple(f"{a} — {b}" for a, b in zip(p["name"], o["name"])),
+                "description": o["text"]}
+    return items
 
 
 def write(path, text):
@@ -659,13 +703,22 @@ def write(path, text):
 def build_program_pages(soup, programs):
     for p in programs:
         hourly = "/hr" in p["price_text"]
-        meta = [(f"${p['price_num']} per hour, per person" if hourly else f"${p['price_num']} per person",
-                 f"${p['price_num']} por hora, por persona" if hourly else f"${p['price_num']} por persona"),
+        price = p["price_text"].removesuffix("/hr")
+        meta = [(f"{price} per hour, per person" if hourly else f"{price} per person",
+                 f"{price} por hora, por persona" if hourly else f"{price} por persona"),
                 p["duration"]]
         main_img = p["imgs"][0]
         style = f' style="{main_img["style"]}"' if main_img.get("style") else ""
         for lang in ("en", "es"):
             url = page_url(p["file"], lang)
+            offers = [{
+                "@type": "Offer",
+                **({"name": pick(lang, o["name"])} if "name" in o else {}),
+                "price": o["price_num"],
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": url,
+            } for o in p["options"] or [{"price_num": p["price_num"]}]]
             jsonld = {
                 "@context": "https://schema.org",
                 "@graph": [
@@ -682,19 +735,13 @@ def build_program_pages(soup, programs):
                         "inLanguage": lang,
                         "provider": {"@id": SITE + "#organization", "@type": "LocalBusiness", "name": "Los Ramos Community", "url": SITE},
                         "itinerary": {"@type": "Place", "name": "Los Ramos, Ometepe Island", "address": address()},
-                        "offers": {
-                            "@type": "Offer",
-                            "price": p["price_num"],
-                            "priceCurrency": "USD",
-                            "availability": "https://schema.org/InStock",
-                            "url": url,
-                        },
+                        "offers": offers[0] if len(offers) == 1 else offers,
                     },
                 ],
             }
             book_label = UI[lang]["book_email"].format(name=pick(lang, p["name"]))
             doc = head(p, lang, main_img, jsonld) + page_body(
-                p, lang, p["name"], meta, p["lead"], p["body"], p["imgs"], p["booking"], book_label, programs, style)
+                p, lang, p["name"], meta, p["lead"], p["body"], p["imgs"], p["booking"], book_label, programs, style, p["options"])
             write(out_path(p["file"], lang), doc)
 
     # Homestay page, from the #homestays section of the homepage.
@@ -772,7 +819,7 @@ def faq_pairs(soup):
 
 
 def es_jsonld_index(data, programs, faqs):
-    by_id = {SITE + "#" + p["id"]: p for p in programs}
+    by_id = catalog_items(programs)
     for node in data["@graph"]:
         types = node["@type"] if isinstance(node["@type"], list) else [node["@type"]]
         if "LocalBusiness" in types:
@@ -785,7 +832,7 @@ def es_jsonld_index(data, programs, faqs):
             for offer in node["hasOfferCatalog"]["itemListElement"]:
                 p = by_id[offer["itemOffered"]["@id"]]
                 offer["url"] = page_url(p["file"], "es")
-                offer["itemOffered"]["name"] = p["h1"][1]
+                offer["itemOffered"]["name"] = p["name"][1]
                 offer["itemOffered"]["description"] = p["description"][1]
         elif "LodgingBusiness" in types:
             node["name"] = "Hospedaje Familiar Los Ramos"
@@ -907,7 +954,7 @@ def build_spanish_static(en_file, programs):
 
 def check_homepage(soup, programs):
     data = json.loads(soup.find("script", type="application/ld+json").string)
-    by_id = {SITE + "#" + p["id"]: p for p in programs}
+    by_id = catalog_items(programs)
     for node in data["@graph"]:
         types = node["@type"] if isinstance(node["@type"], list) else [node["@type"]]
         if "LocalBusiness" in types:

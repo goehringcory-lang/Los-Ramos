@@ -252,9 +252,25 @@
               "seller": { "@id": "https://visitlosramos.com/#organization" },
               "itemOffered": {
                 "@type": "Product",
-                "@id": "https://visitlosramos.com/#nourishing-nicaragua",
-                "name": "Nourishing Nicaragua — Farm-to-Table Tour",
-                "description": "Half-day farm-to-table tour visiting two family farms with traditional fishing methods. Meal included.",
+                "@id": "https://visitlosramos.com/#artisanal-fishing",
+                "name": "Fishing Tour — Artisanal Fishing",
+                "description": "Traditional cast-net fishing on Lake Nicaragua with local fishermen. Includes food (fish).",
+                "image": "https://visitlosramos.com/images/cast-net-catch-cichlids-ometepe.jpg",
+                "brand": { "@type": "Organization", "name": "Los Ramos Community" }
+              }
+            },
+            {
+              "@type": "Offer",
+              "price": "40",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://visitlosramos.com/ometepe-farm-to-table-tour.html",
+              "seller": { "@id": "https://visitlosramos.com/#organization" },
+              "itemOffered": {
+                "@type": "Product",
+                "@id": "https://visitlosramos.com/#sport-fishing",
+                "name": "Fishing Tour — Sport Fishing",
+                "description": "Rod and lure fishing on Lake Nicaragua by motor boat, with guide and gear. Includes food (fish).",
                 "image": "https://visitlosramos.com/images/cast-net-catch-cichlids-ometepe.jpg",
                 "brand": { "@type": "Organization", "name": "Los Ramos Community" }
               }
@@ -745,20 +761,33 @@
             </div>
           </div>
 
-          <!-- Nourishing Nicaragua -->
-          <div class="program-card reveal" id="nourishing-nicaragua">
+          <!-- Fishing Tour -->
+          <div class="program-card reveal" id="fishing-tour">
             <div class="program-card-image">
-              <img src="images/cast-net-catch-cichlids-ometepe.jpg" alt="A visitor standing in Lake Nicaragua holding up a cast net with freshly caught fish on the Nourishing Nicaragua tour" data-es-alt="Un visitante de pie en el Lago de Nicaragua sosteniendo una atarraya con peces recién capturados en el tour Nutriendo Nicaragua" loading="lazy" class="lightbox-trigger" width="1200" height="1600" style="object-position: center 42%;">
-              <span class="program-card-price">$25</span>
+              <img src="images/cast-net-catch-cichlids-ometepe.jpg" alt="A visitor standing in Lake Nicaragua holding up a cast net with freshly caught fish on the Los Ramos fishing tour" data-es-alt="Un visitante de pie en el Lago de Nicaragua sosteniendo una atarraya con peces recién capturados en el tour de pesca de Los Ramos" loading="lazy" class="lightbox-trigger" width="1200" height="1600" style="object-position: center 42%;">
+              <span class="program-card-price">$25–$40</span>
             </div>
             <div class="program-card-body">
-              <span class="program-card-duration" data-es="Tour de medio día &bull; Comida incluida">Half-day tour &bull; Meal included</span>
-              <h3><a href="ometepe-farm-to-table-tour.html" data-es="Nutriendo Nicaragua">Nourishing Nicaragua</a></h3>
-              <p data-es="Un tour de senderismo por dos fincas familiares donde cosecharás comida fresca, aprenderás métodos tradicionales de pesca y compartirás una comida hecha con lo que la tierra provee.">A hiking tour through two family farms where you'll harvest fresh food, learn traditional fishing methods, and share a meal made from what the land provides.</p>
+              <span class="program-card-duration" data-es="Grupos pequeños &bull; Comida incluida (pescado)">Small groups &bull; Includes food (fish)</span>
+              <h3><a href="ometepe-farm-to-table-tour.html" data-es="Tour de Pesca">Fishing Tour</a></h3>
+              <p data-es="Pesca como la gente local, atrapa tu cena y vive el lago. Elige entre la pesca tradicional con atarraya o la pesca deportiva con caña desde una lancha a motor. Todos los niveles son bienvenidos.">Fish like a local, catch your dinner, and live the lake. Choose traditional cast-net fishing or sport fishing with rod and lure from a motor boat. All levels welcome.</p>
+              <ul class="program-options">
+                <li class="program-option" id="artisanal-fishing">
+                  <strong class="program-option-name" data-es="Pesca Artesanal">Artisanal Fishing</strong>
+                  <span class="program-option-price">$25</span>
+                  <span class="program-option-text" data-es="Atarraya tradicional, aprendiendo de pescadores locales. Incluye comida (pescado).">Traditional cast net, learning from local fishermen. Includes food (fish).</span>
+                </li>
+                <li class="program-option" id="sport-fishing">
+                  <strong class="program-option-name" data-es="Pesca Deportiva">Sport Fishing</strong>
+                  <span class="program-option-price">$40</span>
+                  <span class="program-option-text" data-es="Cañas y señuelos, lancha a motor, guía y equipo. Incluye comida (pescado).">Fishing rods and lures, motor boat, guide and gear. Includes food (fish).</span>
+                </li>
+              </ul>
               <details class="program-details">
                 <summary data-es="Más Información">Learn More</summary>
                 <div class="program-details-content">
-                  <p data-es="Visita dos fincas en la comunidad. En la primera, una familia local te guía por su tierra explicando cómo cultivan sus cosechas y los métodos que usan. Luego te sirven una comida de los alimentos recién cosechados. En la segunda finca, emprenderás un viaje de pesca tradicional, aprendiendo los métodos de pesca transmitidos por generaciones. Esta experiencia crea conexiones personales y ofrece una ventana a la vida cotidiana en la Isla de Ometepe.">Visit two working farms in the community. At the first, a local family walks you around their land explaining how they grow their crops and the methods they use. They then serve you a meal from the freshly harvested foods. At the second farm, you'll embark on a traditional fishing trip, learning the fishing methods passed down through generations. This experience creates personal connections and offers a window into day-to-day life on Ometepe Island.</p>
+                  <p data-es="Sal al Lago de Nicaragua con gente de Los Ramos que lo conoce bien. En el tour de pesca artesanal ($25 por persona), los pescadores locales te enseñan a pescar con la atarraya tradicional, un método transmitido por generaciones.">Head out on Lake Nicaragua with people from Los Ramos who know it well. On the artisanal fishing tour ($25 per person), local fishermen teach you to fish with a traditional cast net, a method passed down through generations.</p>
+                  <p data-es="¿Prefieres pescar con caña? Mejora tu tour a la pesca deportiva ($40 por persona): pescas con caña y señuelos desde una lancha a motor, con guía y equipo incluidos. Las dos opciones incluyen comida (pescado).">Prefer a rod and reel? Upgrade to the sport fishing tour ($40 per person): you fish with rods and lures from a motor boat, with a guide and gear included. Both options include food (fish).</p>
                   <div class="program-details-gallery">
                     <img src="images/traditional-fishing-nets-los-ramos.jpg" alt="Two men working together with fishing nets near a stone wall" data-es-alt="Dos hombres trabajando juntos con redes de pesca junto a un muro de piedra" loading="lazy" class="lightbox-trigger" width="1600" height="1066">
                     <img src="images/fishing-net-preparation-ometepe.jpg" alt="Close-up of hands preparing a traditional fishing net" data-es-alt="Primer plano de unas manos preparando una red de pesca tradicional" loading="lazy" class="lightbox-trigger" width="1600" height="1066">
@@ -770,9 +799,9 @@
             </div>
             <div class="program-card-actions">
               <a href="ometepe-farm-to-table-tour.html" class="program-page-link" data-es="Detalles y fotos &rarr;">Full details &amp; photos &rarr;</a>
-              <a href="mailto:losramoscommunity@gmail.com?subject=Booking%20Request%20%E2%80%93%20Nourishing%20Nicaragua&body=Hi%20Los%20Ramos!%0A%0AI'd%20like%20to%20book%20Nourishing%20Nicaragua%20for%20____%20people%20on%20____%20(date).%0A%0AThank%20you!" class="btn-book" data-es="Reservar">Book Now</a>
-              <a href="https://mail.google.com/mail/?view=cm&to=losramoscommunity@gmail.com&su=Booking%20Request%20%E2%80%93%20Nourishing%20Nicaragua&body=Hi%20Los%20Ramos!%0A%0AI'd%20like%20to%20book%20Nourishing%20Nicaragua%20for%20____%20people%20on%20____%20(date).%0A%0AThank%20you!" class="gmail-link" target="_blank" rel="noopener" data-es="o abrir en Gmail">or open in Gmail</a>
-              <a href="https://wa.me/50557863680?text=Hi%20Los%20Ramos%21%20I%27d%20like%20to%20book%20Nourishing%20Nicaragua%20for%20___%20people%20on%20___%20%28date%29." class="whatsapp-link" target="_blank" rel="noopener" data-es="Reservar por WhatsApp">Book on WhatsApp</a>
+              <a href="mailto:losramoscommunity@gmail.com?subject=Booking%20Request%20%E2%80%93%20Fishing%20Tour&body=Hi%20Los%20Ramos!%0A%0AI'd%20like%20to%20book%20the%20Fishing%20Tour%20for%20____%20people%20on%20____%20(date).%0AOption%3A%20Artisanal%20(%2425)%20or%20Sport%20Fishing%20(%2440)%0A%0AThank%20you!" class="btn-book" data-es="Reservar">Book Now</a>
+              <a href="https://mail.google.com/mail/?view=cm&to=losramoscommunity@gmail.com&su=Booking%20Request%20%E2%80%93%20Fishing%20Tour&body=Hi%20Los%20Ramos!%0A%0AI'd%20like%20to%20book%20the%20Fishing%20Tour%20for%20____%20people%20on%20____%20(date).%0AOption%3A%20Artisanal%20(%2425)%20or%20Sport%20Fishing%20(%2440)%0A%0AThank%20you!" class="gmail-link" target="_blank" rel="noopener" data-es="o abrir en Gmail">or open in Gmail</a>
+              <a href="https://wa.me/50557863680?text=Hi%20Los%20Ramos%21%20I%27d%20like%20to%20book%20the%20Fishing%20Tour%20for%20___%20people%20on%20___%20%28date%29.%20Option%3A%20Artisanal%20%28%2425%29%20or%20Sport%20Fishing%20%28%2440%29" class="whatsapp-link" target="_blank" rel="noopener" data-es="Reservar por WhatsApp">Book on WhatsApp</a>
             </div>
           </div>
 
